@@ -27,7 +27,7 @@ BEZIERVIS_BACKEND=numpy pytest           # NumPy only (PowerShell: $env:BEZIERVI
 pylint src/beziervis benchmarks docs examples   # must stay at 10.00/10
 ```
 
-CI runs the tests on Python 3.13 with Numba on Linux, macOS and Windows, and on Python 3.10 with NumPy alone, so both the oldest supported version and the core-only install stay covered. It also runs pylint.
+CI runs the tests on Python 3.13 with Numba on Linux, macOS and Windows, and on Python 3.11 with NumPy alone, so both the oldest supported version and the core-only install stay covered. It also runs pylint.
 
 ## Code guidelines
 
