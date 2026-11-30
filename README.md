@@ -186,13 +186,13 @@ If beziervis helps your research, teaching or course material, please cite it:
   author  = {Gopisetti, Venkateshwara},
   title   = {beziervis: Bézier curve evaluation and de Casteljau animations for Python},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.1.0},
   url     = {https://github.com/venkateshwara-gopisetti/Bezier-Curves},
   license = {MIT}
 }
 ```
 
-APA: Gopisetti, V. (2026). *beziervis: Bézier curve evaluation and de Casteljau animations for Python* (Version 1.0.0) [Computer software]. https://github.com/venkateshwara-gopisetti/Bezier-Curves
+APA: Gopisetti, V. (2026). *beziervis: Bézier curve evaluation and de Casteljau animations for Python* (Version 1.1.0) [Computer software]. https://github.com/venkateshwara-gopisetti/Bezier-Curves
 
 The metadata lives in [`CITATION.cff`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CITATION.cff), so GitHub's **Cite this repository** button (in the sidebar) gives the same entries. To cite a different release, change `version` to the one you used (`python -c "import beziervis; print(beziervis.__version__)"`).
 
