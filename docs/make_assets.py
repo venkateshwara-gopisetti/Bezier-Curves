@@ -10,6 +10,7 @@ import matplotlib
 import numpy as np
 from matplotlib.collections import LineCollection
 from matplotlib.figure import Figure
+from PIL import Image, ImageSequence
 
 import beziervis as bv
 
@@ -70,12 +71,46 @@ def social_preview():
     fig.savefig(ASSETS / "social-preview.png", facecolor="white")
 
 
+def shrink_gif(path, colors=96, samples=8):  # pylint: disable=too-many-locals
+    """Re-encode a GIF with one shared palette, so unchanged pixels compress well.
+
+    matplotlib writes every frame with its own palette; one palette drawn from
+    sample frames across the whole animation (plus pure white for the
+    background) usually halves the file with no visible change.
+    """
+    with Image.open(path) as im:
+        duration = im.info.get("duration", 40)
+        frames = [f.convert("RGB") for f in ImageSequence.Iterator(im)]
+    width, height = frames[0].size
+    picks = np.linspace(0, len(frames) - 1, samples).astype(int)
+    sheet = Image.new("RGB", (width * (samples + 1), height), "white")   # one white tile
+    for k, i in enumerate(picks, start=1):
+        sheet.paste(frames[i], (k * width, 0))
+    palette = sheet.quantize(colors=colors, method=Image.Quantize.MEDIANCUT)
+    lut = palette.getpalette()[: colors * 3] + [255, 255, 255]     # keep the white exact
+    palette = Image.new("P", (1, 1))
+    palette.putpalette(lut + [0, 0, 0] * (256 - len(lut) // 3))
+    white = len(lut) // 3 - 1
+    small = []
+    for frame in frames:
+        # Pillow matches colours at reduced precision, so put the white back by hand.
+        index = np.array(frame.quantize(palette=palette, dither=Image.Dither.NONE))
+        index[(np.array(frame) == 255).all(axis=-1)] = white
+        image = Image.fromarray(index, mode="P")
+        image.putpalette(palette.getpalette())
+        small.append(image)
+    small[0].save(path, save_all=True, append_images=small[1:], duration=duration, loop=0,
+                  optimize=True, disposal=1)
+
+
 def gallery():
     """Run every script in examples/ and collect its image in assets/gallery/."""
     out = ASSETS / "gallery"
     out.mkdir(parents=True, exist_ok=True)
     for script in sorted(EXAMPLES.glob("*.py")):
-        runpy.run_path(str(script))["main"](out)
+        result = Path(runpy.run_path(str(script))["main"](out))
+        if result.suffix == ".gif":
+            shrink_gif(result)
 
 
 def main():
