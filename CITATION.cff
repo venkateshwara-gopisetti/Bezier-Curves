@@ -10,9 +10,10 @@ authors:
   - family-names: Gopisetti
     given-names: Venkateshwara
 version: 1.0.0
-date-released: 2026-11-24
+date-released: 2026-11-30
 license: MIT
 repository-code: "https://github.com/venkateshwara-gopisetti/Bezier-Curves"
+url: "https://venkateshwara-gopisetti.github.io/Bezier-Curves/"
 keywords:
   - bezier curve
   - de Casteljau

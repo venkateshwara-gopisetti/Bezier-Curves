@@ -12,11 +12,13 @@
   <img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/hero.gif" width="480" alt="Animation of de Casteljau's algorithm tracing a degree-4 Bézier curve">
 </p>
 
+<p align="center"><b><a href="https://venkateshwara-gopisetti.github.io/Bezier-Curves/">▶ Try it in your browser</a></b>: drag the control points and watch the construction follow. Nothing to install.</p>
+
 - **For learning:** animate de Casteljau's algorithm level by level, then save it as a GIF or MP4 or play it inline in Jupyter.
 - **For computing:** evaluate curves of any degree, in any dimension, singly or in batches of thousands. Under the hood this is a Bernstein-matrix NumPy core, with optional Numba kernels for a further 3–40× speed-up.
 - **Small:** the only required dependency is NumPy. Animation and acceleration are opt-in extras.
 
-[Quickstart notebook](https://colab.research.google.com/github/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/quickstart.ipynb) · [Gallery](#gallery) · [API](#api) · [CLI](#command-line) · [How it works](#how-de-casteljaus-algorithm-works) · [Performance](#performance) · [Contributing](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CONTRIBUTING.md) · [Changelog](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CHANGELOG.md)
+[Live demo](https://venkateshwara-gopisetti.github.io/Bezier-Curves/) · [Quickstart notebook](https://colab.research.google.com/github/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/quickstart.ipynb) · [Gallery](#gallery) · [API](#api) · [CLI](#command-line) · [How it works](#how-de-casteljaus-algorithm-works) · [Performance](#performance) · [Contributing](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CONTRIBUTING.md) · [Changelog](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CHANGELOG.md)
 
 ## Install
 
@@ -152,16 +154,48 @@ Points are evaluated with a precomputed **Bernstein matrix** and one matrix mult
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome. See [CONTRIBUTING.md](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CONTRIBUTING.md) for setup, tests and style. Issues labelled [good first issue](https://github.com/venkateshwara-gopisetti/Bezier-Curves/labels/good%20first%20issue) are a good place to start.
+Contributions of every size are welcome, and you don't need to know the maths to help.
+
+| You could | Where to start |
+|---|---|
+| Report a bug or a confusing error message | [Bug report form](https://github.com/venkateshwara-gopisetti/Bezier-Curves/issues/new?template=bug_report.yml), ideally with a few lines that reproduce it |
+| Suggest a feature | [Feature request form](https://github.com/venkateshwara-gopisetti/Bezier-Curves/issues/new?template=feature_request.yml). For anything big, agree on the API in the issue before writing code |
+| Add an example to the gallery | One script in [`examples/`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/tree/master/examples) with a `main(out_dir=".")` that saves one image. The tests pick it up automatically |
+| Improve the browser demo | [`docs/demo/`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/tree/master/docs/demo): plain HTML, CSS and JavaScript, no build step |
+| Make it faster | Run `python benchmarks/bench.py` before and after, and put both numbers in the PR |
+| Fix the docs | Typos, clearer explanations and better docstrings all count |
+
+Issues labelled [good first issue](https://github.com/venkateshwara-gopisetti/Bezier-Curves/labels/good%20first%20issue) are small and well-scoped. To set up and run the same checks as CI:
 
 ```bash
 git clone https://github.com/venkateshwara-gopisetti/Bezier-Curves && cd Bezier-Curves
-pip install -e ".[dev]" && pytest
+pip install -e ".[dev]"
+pytest                                          # tests, on every installed backend
+pylint src/beziervis benchmarks docs examples   # must stay at 10.00/10
 ```
+
+[CONTRIBUTING.md](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CONTRIBUTING.md) has the code guidelines and the PR checklist. Everyone taking part agrees to the [Code of Conduct](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CODE_OF_CONDUCT.md).
 
 ## Citation
 
-If beziervis helps your research or teaching, please cite it. GitHub's "Cite this repository" button (from [`CITATION.cff`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CITATION.cff)) gives BibTeX and APA.
+If beziervis helps your research, teaching or course material, please cite it:
+
+```bibtex
+@software{gopisetti_beziervis_2026,
+  author  = {Gopisetti, Venkateshwara},
+  title   = {beziervis: Bézier curve evaluation and de Casteljau animations for Python},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/venkateshwara-gopisetti/Bezier-Curves},
+  license = {MIT}
+}
+```
+
+APA: Gopisetti, V. (2026). *beziervis: Bézier curve evaluation and de Casteljau animations for Python* (Version 1.0.0) [Computer software]. https://github.com/venkateshwara-gopisetti/Bezier-Curves
+
+The metadata lives in [`CITATION.cff`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CITATION.cff), so GitHub's **Cite this repository** button (in the sidebar) gives the same entries. To cite a different release, change `version` to the one you used (`python -c "import beziervis; print(beziervis.__version__)"`).
+
+If you use beziervis in a paper, course or project, I'd love to hear about it: [open an issue](https://github.com/venkateshwara-gopisetti/Bezier-Curves/issues) with a link.
 
 ## License
 

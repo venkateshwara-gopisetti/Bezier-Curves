@@ -39,6 +39,7 @@ beziervis = "beziervis.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/venkateshwara-gopisetti/Bezier-Curves"
+Demo = "https://venkateshwara-gopisetti.github.io/Bezier-Curves/"
 Issues = "https://github.com/venkateshwara-gopisetti/Bezier-Curves/issues"
 
 [tool.hatch.version]
