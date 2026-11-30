@@ -7,7 +7,11 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [1.1.0] - 2026-11-30
 
 ### Added
-- 3-D animation: `animate()` accepts 3-D control points and draws the construction on a 3-D axis, with a floor shadow and a drop line for depth and a camera that sways around the curve so GIFs loop seamlessly (`elev`, `azim`, `spin`). The CLI takes `x,y,z` points and `--dim 3`. New example: `spiral_3d_animation.py`.
+- 3-D animation: `animate()` accepts 3-D control points and draws the construction on a 3-D axis, with a floor shadow and a drop line for depth and a camera that sways around the curve so GIFs loop seamlessly (`elev`, `azim`, `spin`). Tick labels and the legend are left out of 3-D views to keep them clean. The CLI takes `x,y,z` points and `--dim 3`.
+- `animate(start=...)`: begin the loop part-way through, so a GIF's first frame (its still preview on GitHub and elsewhere) shows the construction half-built.
+- 3-D examples: `coaster_3d_animation.py` (a roller-coaster loop built in 3-D), `surface_3d_animation.py` (how a Bézier surface is built, step by step) and `flythrough_3d.py` (a camera path whose position and colour are one 6-D curve). `helix_3d.py` is now an animation: the spring's twelve cubic pieces are built at once, with one shared t, as `points_batch()` evaluates them.
+- Quickstart notebook: a 3-D cell.
+- `docs/make_assets.py` re-encodes gallery GIFs with one shared palette, roughly halving their size.
 - Interactive playground on GitHub Pages (`docs/demo/`): drag, add and remove control points, scrub or play `t`, see every de Casteljau round, and copy the matching Python code. Shapes can be shared by link.
 - README: fuller Contributing and Citation sections, with BibTeX and APA entries.
 

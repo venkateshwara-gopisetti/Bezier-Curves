@@ -163,3 +163,40 @@ def test_cli_module_entry_point(tmp_path):
         check=True, capture_output=True,
     )
     assert out.exists()
+
+
+def _trace(anim):
+    ax = anim.animation._fig.axes[0]
+    return next(line for line in ax.lines if line.get_label() == "Bézier curve"), ax
+
+
+def _length(anim):
+    line = _trace(anim)[0]
+    return len(getattr(line, "get_data_3d", line.get_data)()[0])
+
+
+@pytest.mark.filterwarnings("ignore:Animation was deleted")
+@pytest.mark.parametrize("ctrl", [CUBIC, CUBIC_3D])
+def test_start_offsets_first_frame(ctrl):
+    begin = bv.animate(ctrl, frames=20, hold=0)
+    begin._offscreen()
+    assert _length(begin) == 1         # t = 0: only the first point
+    mid = bv.animate(ctrl, frames=20, hold=0, start=0.5)
+    mid._offscreen()
+    assert _length(mid) == 11          # half-way through
+    for bad in (-0.1, 1, 2):
+        with pytest.raises(ValueError, match="start"):
+            bv.animate(ctrl, start=bad)
+
+
+@pytest.mark.filterwarnings("ignore:Animation was deleted")
+def test_3d_view_is_uncluttered():
+    anim = bv.animate(CUBIC_3D, frames=5)
+    anim._offscreen()
+    _, ax = _trace(anim)
+    assert ax.get_legend() is None
+    anim.animation._fig.canvas.draw()
+    assert all(not t.get_text() for t in ax.xaxis.get_ticklabels())
+    flat = bv.animate(CUBIC, frames=5)
+    flat._offscreen()
+    assert _trace(flat)[1].get_legend() is not None

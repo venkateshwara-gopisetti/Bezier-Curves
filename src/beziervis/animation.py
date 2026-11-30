@@ -31,6 +31,7 @@ try:
     from matplotlib import animation as mpl_animation
     from matplotlib.collections import LineCollection
     from matplotlib.figure import Figure
+    from matplotlib.ticker import NullFormatter
 except ImportError as exc:  # pragma: no cover - exercised only without matplotlib
     raise ImportError(
         "beziervis.animation needs matplotlib; install it with: pip install beziervis[anim]"
@@ -112,10 +113,14 @@ class BezierAnimation:  # pylint: disable=too-many-instance-attributes
         Figure title. Defaults to "Bézier curve (degree N)".
     elev, azim : float, default 22 and -60
         3-D only: the camera's starting elevation and azimuth, in degrees.
-    spin : float, default 60
+    spin : float, default 70
         3-D only: how far, in degrees, the camera sways around the curve during
         one loop. It swings back and forth, so a saved GIF loops without a jump.
         Use 0 for a still camera.
+    start : float, default 0
+        Where in the loop playback begins, as a fraction from 0 to 1. A GIF's
+        first frame is its still preview (on GitHub, for instance), so
+        ``start=0.4`` makes that preview show the construction half-built.
     """
 
     def __init__(  # pylint: disable=too-many-arguments
@@ -132,7 +137,8 @@ class BezierAnimation:  # pylint: disable=too-many-instance-attributes
         title: Optional[str] = None,
         elev: float = 22.0,
         azim: float = -60.0,
-        spin: float = 60.0,
+        spin: float = 70.0,
+        start: float = 0.0,
     ):
         self.ctrl = as_control_points(ctrl)
         self.dim = self.ctrl.shape[1]
@@ -144,6 +150,8 @@ class BezierAnimation:  # pylint: disable=too-many-instance-attributes
             raise ValueError(f"frames must be at least 2; got {frames}")
         if fps < 1 or hold < 0 or size < 50:
             raise ValueError("need fps >= 1, hold >= 0 and size >= 50")
+        if not 0 <= start < 1:
+            raise ValueError(f"start must be in [0, 1); got {start}")
         self.frames = int(frames)
         self.verbose = bool(verbose)
         self.labels = (
@@ -157,6 +165,7 @@ class BezierAnimation:  # pylint: disable=too-many-instance-attributes
         self.elev = float(elev)
         self.azim = float(azim)
         self.spin = float(spin)
+        self.start = float(start)
         self.t = np.linspace(0.0, 1.0, self.frames)
         self.curve = points(self.ctrl, t=self.t)
         self.animation: Optional[mpl_animation.FuncAnimation] = None
@@ -219,8 +228,10 @@ class BezierAnimation:  # pylint: disable=too-many-instance-attributes
             ax.set_zlim(*limits[2])
             ax.set_box_aspect((1, 1, 1))
             ax.view_init(elev=self.elev, azim=self.azim)
+            # Tick labels say little about a curve's shape and clutter a 3-D view.
             for axis in (ax.xaxis, ax.yaxis, ax.zaxis):
                 axis.set_pane_color((0.97, 0.97, 0.97, 1.0))
+                axis.set_major_formatter(NullFormatter())
         else:
             ax = fig.add_subplot()
             ax.set_xlim(*limits[0])
@@ -253,11 +264,15 @@ class BezierAnimation:  # pylint: disable=too-many-instance-attributes
             (drop,) = ax.plot(*empty, ls=":", color="crimson", lw=1, alpha=0.6)
         (trace,) = ax.plot(*empty, color="black", lw=2, label="Bézier curve", zorder=4)
         (head,) = ax.plot(*empty, "o", color="crimson", ms=7, zorder=5)
-        ax.legend(loc="upper right")
+        if self.dim == 2:
+            ax.legend(loc="upper right")
 
         last = self.frames - 1
+        total = self.frames + self.hold
+        offset = round(self.start * total)
 
         def update(frame):
+            frame = (frame + offset) % total
             i = min(frame, last)
             _set_points(trace, self.curve[: i + 1])
             _set_points(head, self.curve[i : i + 1])
@@ -283,7 +298,7 @@ class BezierAnimation:  # pylint: disable=too-many-instance-attributes
 
         update(0)
         return mpl_animation.FuncAnimation(
-            fig, update, frames=self.frames + self.hold, interval=1000 / self.fps,
+            fig, update, frames=total, interval=1000 / self.fps,
             blit=False, repeat=True, cache_frame_data=False,
         )
 
