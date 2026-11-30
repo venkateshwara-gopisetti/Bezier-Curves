@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- Interactive playground on GitHub Pages (`docs/demo/`): drag, add and remove control points, scrub or play `t`, see every de Casteljau round, and copy the matching Python code. Shapes can be shared by link.
+- README: fuller Contributing and Citation sections, with BibTeX and APA entries.
+
 ## [1.0.0] - 2026-11-30
 
 The repository is relaunched as the `beziervis` package.

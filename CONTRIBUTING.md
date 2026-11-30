@@ -39,6 +39,15 @@ CI runs these on Linux, macOS and Windows across Python 3.10–3.13, with and wi
 - **Performance:** for a change that affects speed, include before and after numbers from `python benchmarks/bench.py` in the PR.
 - **Images:** if you change how animations look, regenerate the README images with `python docs/make_assets.py`.
 
+## Working on the browser demo
+
+The playground at <https://venkateshwara-gopisetti.github.io/Bezier-Curves/> is `docs/demo/`: one HTML page, one stylesheet and one script, with no dependencies and no build step.
+
+- **Run it locally:** `python -m http.server -d docs/demo 8000`, then open <http://localhost:8000>. Opening `index.html` directly also works, apart from the Copy button.
+- **Keep it dependency-free:** no frameworks or CDN scripts, so the page loads instantly and works offline.
+- **Check both themes and a phone width** (about 390 px) before opening the PR, and include a screenshot.
+- **Deploying:** `pages.yml` publishes `docs/demo/` to GitHub Pages whenever a change to it lands on `master`.
+
 ## Pull requests
 
 1. Branch from `master` and keep each PR focused on one change.
