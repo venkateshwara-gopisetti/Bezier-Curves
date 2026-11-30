@@ -4,10 +4,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-### Added
-- Examples gallery: ten scripts in `examples/` (loop animation, generative art, calligraphy, CSS easing, curvature comb, 3-D helix, heart, arc-length spacing, subdivision, degree elevation), shown in the README. `docs/make_assets.py` regenerates the images, and a test runs every example.
-
-## [1.0.0] - 2026-11-25
+## [1.0.0] - 2026-11-30
 
 The repository is relaunched as the `beziervis` package.
 
@@ -18,6 +15,7 @@ The repository is relaunched as the `beziervis` package.
 - `animate()` / `BezierAnimation`, built on matplotlib's `FuncAnimation`: `.show()`, `.save()` to GIF or MP4, and inline display in Jupyter. Saving works without a display.
 - `beziervis` command (also `python -m beziervis`), with `--points`, `--seed`, `--frames`, `--fps`, `--save` and more.
 - Test suite (backend parity, edge cases, CLI), benchmarks, quickstart notebook, and CI on Linux, macOS and Windows for Python 3.10–3.13.
+- Examples gallery: ten scripts in `examples/` (loop animation, generative art, calligraphy, CSS easing, curvature comb, 3-D helix, heart, arc-length spacing, subdivision, degree elevation), shown in the README. `docs/make_assets.py` regenerates the images, and a test runs every example.
 
 ### Changed
 - **The license changed from GPL-3.0 to MIT.**

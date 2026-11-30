@@ -58,4 +58,4 @@ max-line-length = 100
 disable = ["invalid-name"]
 
 [tool.hatch.build.targets.sdist]
-include = ["src/beziervis", "tests", "README.md", "LICENSE", "CITATION.cff", "pyproject.toml"]
+include = ["src/beziervis", "tests", "examples", "README.md", "LICENSE", "CITATION.cff", "pyproject.toml"]
