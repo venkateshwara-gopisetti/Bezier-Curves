@@ -4,7 +4,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-## [1.1.0] - 2026-11-30
+## [1.1.0] - 2026-12-01
 
 ### Added
 - 3-D animation: `animate()` accepts 3-D control points and draws the construction on a 3-D axis, with a floor shadow and a drop line for depth and a camera that sways around the curve so GIFs loop seamlessly (`elev`, `azim`, `spin`). Tick labels and the legend are left out of 3-D views to keep them clean. The CLI takes `x,y,z` points and `--dim 3`.
