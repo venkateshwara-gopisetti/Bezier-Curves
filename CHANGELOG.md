@@ -15,6 +15,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Interactive playground on GitHub Pages (`docs/demo/`): drag, add and remove control points, scrub or play `t`, see every de Casteljau round, and copy the matching Python code. Shapes can be shared by link.
 - README: fuller Contributing and Citation sections, with BibTeX and APA entries.
 
+### Changed
+- Requires Python 3.11 or newer. Python 3.10 reached end of life in October 2026 and no longer gets security fixes. CI tests 3.11 with NumPy alone and 3.13 with everything installed.
+
 ## [1.0.0] - 2026-11-30
 
 The repository is relaunched as the `beziervis` package.

@@ -33,7 +33,7 @@ pip install "beziervis[all]"     # + Numba acceleration and matplotlib animation
 | `[fast]` | Numba | JIT and multi-threaded evaluation, used automatically |
 | `[all]` | both | everything |
 
-Requires Python 3.10 or newer. Tested on Linux, macOS and Windows.
+Requires Python 3.11 or newer. Tested on Linux, macOS and Windows.
 
 ## Quickstart
 

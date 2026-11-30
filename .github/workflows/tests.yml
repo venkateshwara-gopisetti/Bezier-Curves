@@ -20,7 +20,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: ubuntu-latest, python: "3.10", extras: core }
+          - { os: ubuntu-latest, python: "3.11", extras: core }
           - { os: ubuntu-latest, python: "3.13", extras: all }
           - { os: windows-latest, python: "3.13", extras: all }
           - { os: macos-latest, python: "3.13", extras: all }
