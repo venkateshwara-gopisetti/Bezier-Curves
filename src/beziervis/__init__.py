@@ -23,7 +23,7 @@ from .core import (
 )
 from .ops import arc_length, derivative, elevate, split
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 # BezierAnimation is resolved lazily by __getattr__ below.
 __all__ = [

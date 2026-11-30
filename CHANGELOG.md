@@ -4,7 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
+- 3-D animation: `animate()` accepts 3-D control points and draws the construction on a 3-D axis, with a floor shadow and a drop line for depth and a camera that sways around the curve so GIFs loop seamlessly (`elev`, `azim`, `spin`). The CLI takes `x,y,z` points and `--dim 3`. New example: `spiral_3d_animation.py`.
 - Interactive playground on GitHub Pages (`docs/demo/`): drag, add and remove control points, scrub or play `t`, see every de Casteljau round, and copy the matching Python code. Shapes can be shared by link.
 - README: fuller Contributing and Citation sections, with BibTeX and APA entries.
 
@@ -32,5 +35,6 @@ The repository is relaunched as the `beziervis` package.
 ### Removed
 - The `bezier.py` script and `src/bezier_curve.py`, replaced by the `beziervis` command and package.
 
-[Unreleased]: https://github.com/venkateshwara-gopisetti/Bezier-Curves/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/venkateshwara-gopisetti/Bezier-Curves/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/venkateshwara-gopisetti/Bezier-Curves/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/venkateshwara-gopisetti/Bezier-Curves/releases/tag/v1.0.0

@@ -14,7 +14,7 @@
 
 <p align="center"><b><a href="https://venkateshwara-gopisetti.github.io/Bezier-Curves/">▶ Try it in your browser</a></b>: drag the control points and watch the construction follow. Nothing to install.</p>
 
-- **For learning:** animate de Casteljau's algorithm level by level, then save it as a GIF or MP4 or play it inline in Jupyter.
+- **For learning:** animate de Casteljau's algorithm level by level, in 2-D or 3-D, then save it as a GIF or MP4 or play it inline in Jupyter.
 - **For computing:** evaluate curves of any degree, in any dimension, singly or in batches of thousands. Under the hood this is a Bernstein-matrix NumPy core, with optional Numba kernels for a further 3–40× speed-up.
 - **Small:** the only required dependency is NumPy. Animation and acceleration are opt-in extras.
 
@@ -56,11 +56,11 @@ bv.animate(ctrl, verbose=True).save("curve.gif")
 
 ## Gallery
 
-Ten short, self-contained scripts in [`examples/`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/tree/master/examples), each a few dozen lines. Click an image for its code.
+Eleven short, self-contained scripts in [`examples/`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/tree/master/examples), each a few dozen lines. Click an image for its code.
 
 <table>
   <tr><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/loop_animation.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/loop.gif" alt="A loop, every level drawn"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/loop_animation.py">A loop, every level drawn</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/generative_art.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/generative_art.png" alt="3,000 curves in one call"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/generative_art.py">3,000 curves in one call</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/calligraphy.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/calligraphy.png" alt="Broad-nib calligraphy"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/calligraphy.py">Broad-nib calligraphy</a></sub></td></tr>
-  <tr><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/easing.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/easing.png" alt="CSS easing curves"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/easing.py">CSS easing curves</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/curvature_comb.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/curvature_comb.png" alt="Curvature comb"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/curvature_comb.py">Curvature comb</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/helix_3d.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/helix_3d.png" alt="A 3-D spring"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/helix_3d.py">A 3-D spring</a></sub></td></tr>
+  <tr><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/easing.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/easing.png" alt="CSS easing curves"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/easing.py">CSS easing curves</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/curvature_comb.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/curvature_comb.png" alt="Curvature comb"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/curvature_comb.py">Curvature comb</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/spiral_3d_animation.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/spiral_3d.gif" alt="The construction in 3-D"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/spiral_3d_animation.py">The construction in 3-D</a></sub></td></tr>
   <tr><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/heart.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/heart.png" alt="Two mirrored cubics"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/heart.py">Two mirrored cubics</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/arc_length.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/arc_length.png" alt="Even spacing by length"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/arc_length.py">Even spacing by length</a></sub></td><td align="center" width="33%"><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/subdivision.py"><img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/gallery/subdivision.png" alt="Recursive subdivision"></a><br><sub><a href="https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/subdivision.py">Recursive subdivision</a></sub></td></tr>
 </table>
 
@@ -79,7 +79,7 @@ Ten short, self-contained scripts in [`examples/`](https://github.com/venkateshw
 | `random_control_points(n, seed=None)` | `n` random integer points in [-100, 100) |
 | `set_backend(name)` / `get_backend()` | choose or report the backend: `"numpy"`, `"numba"` or `"auto"` |
 
-`animate()` also takes `labels`, `fps`, `hold` (frames to pause on the finished curve), `size` (pixels), `cmap` and `title`. Every function has a docstring with the details; try `help(bv.animate)`.
+`animate()` also takes `labels`, `fps`, `hold` (frames to pause on the finished curve), `size` (pixels), `cmap` and `title`. Give it 3-D control points and it animates in 3-D, with a floor shadow for depth and a camera that sways around the curve; `elev`, `azim` and `spin` (degrees of sway, 0 for a still camera) set the view. Every function has a docstring with the details; try `help(bv.animate)`.
 
 ```python
 import numpy as np
@@ -95,13 +95,14 @@ many        = bv.points_batch(np.random.rand(10_000, 4, 2), n=100)   # (10000, 1
 ```bash
 beziervis --points "0,0 5,10 9,7 4,3" --verbose --save curve.gif
 beziervis -n 5 --seed 42                  # 5 random control points, reproducible
+beziervis -n 5 --dim 3 --verbose          # a random curve in 3-D
 python -m beziervis --help                # same thing, without the script on PATH
 ```
 
 | option | meaning |
 |---|---|
-| `-p, --points "x,y x,y …"` | control points (otherwise random) |
-| `-n N` | number of random control points (default 4) |
+| `-p, --points "x,y x,y …"` | control points (otherwise random); use `x,y,z` for 3-D |
+| `-n N` / `--dim D` | number of random control points (default 4) and their dimension, 2 or 3 (default 2) |
 | `--seed S` | random seed |
 | `-v, --verbose` | draw the intermediate construction lines |
 | `-f, --frames F` / `--fps R` | animation steps (default 100) and playback speed (default 30) |
@@ -148,7 +149,7 @@ Points are evaluated with a precomputed **Bernstein matrix** and one matrix mult
 
 **The animation is cluttered with many control points.** Use `verbose=False`, which draws only the polygon and the curve, or `labels=False`. Labels switch off automatically above 10 points.
 
-**Can I animate 3-D curves?** Not yet; `animate()` draws 2-D curves. The maths functions (`points`, `split`, `derivative`, …) work in any dimension. 3-D animation is on the [roadmap](https://github.com/venkateshwara-gopisetti/Bezier-Curves/issues).
+**Can I animate 3-D curves?** Yes. Pass control points with three coordinates, e.g. `bv.animate([[0, 0, 0], [4, 0, 8], [8, 8, 8], [8, 8, 0]], verbose=True)`, or use `beziervis --dim 3` on the command line. The maths functions (`points`, `split`, `derivative`, …) work in any dimension; animation covers 2-D and 3-D.
 
 **How does this compare with the [`bezier`](https://pypi.org/project/bezier/) package?** `bezier` is a mature computational-geometry library with curve intersection, surfaces and a compiled core, and the right choice for CAD-grade geometry. beziervis is smaller and focused on teaching and visualising the construction, plus fast batch evaluation in pure NumPy or Numba.
 
@@ -185,13 +186,13 @@ If beziervis helps your research, teaching or course material, please cite it:
   author  = {Gopisetti, Venkateshwara},
   title   = {beziervis: Bézier curve evaluation and de Casteljau animations for Python},
   year    = {2026},
-  version = {1.0.0},
+  version = {1.1.0},
   url     = {https://github.com/venkateshwara-gopisetti/Bezier-Curves},
   license = {MIT}
 }
 ```
 
-APA: Gopisetti, V. (2026). *beziervis: Bézier curve evaluation and de Casteljau animations for Python* (Version 1.0.0) [Computer software]. https://github.com/venkateshwara-gopisetti/Bezier-Curves
+APA: Gopisetti, V. (2026). *beziervis: Bézier curve evaluation and de Casteljau animations for Python* (Version 1.1.0) [Computer software]. https://github.com/venkateshwara-gopisetti/Bezier-Curves
 
 The metadata lives in [`CITATION.cff`](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/CITATION.cff), so GitHub's **Cite this repository** button (in the sidebar) gives the same entries. To cite a different release, change `version` to the one you used (`python -c "import beziervis; print(beziervis.__version__)"`).
 

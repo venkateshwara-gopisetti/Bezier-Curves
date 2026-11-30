@@ -4,6 +4,8 @@ Examples::
 
     beziervis --points "0,0 5,10 9,7 4,3" --verbose --save curve.gif
     beziervis -n 5 --seed 42
+    beziervis --points "0,0,0 4,0,8 8,8,8 8,8,0" --save curve3d.gif
+    beziervis -n 5 --dim 3 --verbose
 """
 
 from __future__ import annotations
@@ -19,16 +21,17 @@ from .core import random_control_points
 
 
 def parse_points(text: str) -> np.ndarray:
-    """Parse ``"x0,y0 x1,y1 ..."`` into a (k, 2) array."""
+    """Parse ``"x0,y0 x1,y1 ..."`` (or ``"x,y,z ..."`` in 3-D) into a (k, d) array."""
     try:
         pts = [[float(v) for v in pair.split(",")] for pair in text.split()]
     except ValueError as exc:
         raise argparse.ArgumentTypeError(f"could not parse points {text!r}: {exc}") from exc
     if not pts:
         raise argparse.ArgumentTypeError("no points given")
-    if any(len(p) != 2 for p in pts):
+    if len(pts[0]) not in (2, 3) or any(len(p) != len(pts[0]) for p in pts):
         raise argparse.ArgumentTypeError(
-            f"each point must be 'x,y' with points separated by spaces; got {text!r}"
+            "each point must be 'x,y' (or 'x,y,z' for 3-D, the same for every point),"
+            f" with points separated by spaces; got {text!r}"
         )
     return np.array(pts)
 
@@ -45,6 +48,8 @@ def build_parser() -> argparse.ArgumentParser:
                      help="control points, space-separated")
     src.add_argument("-n", type=int, default=4, metavar="N",
                      help="number of random control points (default: 4)")
+    parser.add_argument("--dim", type=int, choices=(2, 3), default=2,
+                        help="dimension of the random points: 2 or 3 (default: 2)")
     parser.add_argument("--seed", type=int, help="random seed, for reproducible points")
     parser.add_argument("-f", "--frames", type=int, default=100,
                         help="number of animation steps (default: 100)")
@@ -73,7 +78,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"beziervis: {exc}", file=sys.stderr)
         return 1
 
-    ctrl = args.points if args.points is not None else random_control_points(args.n, args.seed)
+    ctrl = args.points
+    if ctrl is None:
+        ctrl = random_control_points(args.n, args.seed, dim=args.dim)
     try:
         anim = BezierAnimation(
             ctrl, frames=args.frames, verbose=args.verbose,

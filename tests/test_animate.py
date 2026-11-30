@@ -13,6 +13,7 @@ from beziervis.animation import BezierAnimation  # noqa: E402
 from beziervis.cli import main, parse_points  # noqa: E402
 
 CUBIC = [[0, 0], [5, 10], [9, 7], [4, 3]]
+CUBIC_3D = [[0, 0, 0], [4, 0, 8], [8, 8, 8], [8, 8, 0]]
 
 
 def _gif_info(path):
@@ -55,9 +56,44 @@ def test_jupyter_repr():
     assert "<script" in html
 
 
-def test_rejects_non_2d_and_bad_ext(tmp_path):
+@pytest.mark.parametrize("verbose", [False, True])
+def test_save_gif_3d(tmp_path, verbose):
+    out = tmp_path / "curve3d.gif"
+    anim = bv.animate(CUBIC_3D, frames=12, hold=3, fps=10, verbose=verbose, size=200)
+    assert anim.dim == 3
+    anim.save(str(out))
+    duration, size = _gif_info(out)
+    assert duration == pytest.approx(1500, abs=20)
+    assert size == (200, 200)
+
+
+def test_3d_camera_sways_and_loops():
+    anim = BezierAnimation(CUBIC_3D, frames=40, hold=20, azim=-60, spin=90)
+    total = anim.frames + anim.hold
+    assert anim._camera(0) == pytest.approx(-60)
+    assert anim._camera(total) == pytest.approx(-60)        # seamless loop
+    swing = [anim._camera(f) for f in range(total)]
+    assert max(swing) - min(swing) == pytest.approx(90, abs=0.5)
+    still = BezierAnimation(CUBIC_3D, spin=0)
+    assert {still._camera(f) for f in range(10)} == {-60}
+
+
+def test_3d_degenerate_and_labels(tmp_path):
+    for ctrl in ([[1, 1, 1]], [[0, 0, 0], [1, 2, 3]], [[2, 2, 2]] * 3):
+        bv.animate(ctrl, frames=3, hold=0, verbose=True, size=100).save(str(tmp_path / "d.gif"))
+    bv.animate(CUBIC_3D, frames=3, hold=0, verbose=True, labels=True, size=100).to_jshtml()
+
+
+def test_3d_trace_follows_curve():
+    anim = BezierAnimation(CUBIC_3D, frames=20)
+    np.testing.assert_allclose(anim.curve, bv.points(CUBIC_3D, n=20))
+
+
+def test_rejects_other_dims_and_bad_ext(tmp_path):
+    with pytest.raises(ValueError, match="2-D or 3-D"):
+        bv.animate([[0, 0, 0, 0], [1, 1, 1, 1]])
     with pytest.raises(ValueError):
-        bv.animate([[0, 0, 0], [1, 1, 1]])
+        bv.animate([[0], [1]])
     with pytest.raises(ValueError):
         bv.animate(CUBIC, frames=3).save(str(tmp_path / "x.png"))
 
@@ -68,6 +104,7 @@ def test_save_does_not_import_pyplot(tmp_path):
     code = (
         "import sys, beziervis as bv;"
         f"bv.animate({CUBIC}, frames=4, hold=0, size=100).save(r'{out}');"
+        f"bv.animate({CUBIC_3D}, frames=4, hold=0, size=100).save(r'{out}');"
         "assert 'matplotlib.pyplot' not in sys.modules"
     )
     env = {k: v for k, v in os.environ.items() if k not in ("DISPLAY", "MPLBACKEND")}
@@ -79,9 +116,10 @@ def test_save_does_not_import_pyplot(tmp_path):
 
 def test_parse_points():
     np.testing.assert_allclose(parse_points("0,0 5,10 9.5,-7"), [[0, 0], [5, 10], [9.5, -7]])
+    np.testing.assert_allclose(parse_points("0,0,1 5,10,2"), [[0, 0, 1], [5, 10, 2]])
 
 
-@pytest.mark.parametrize("bad", ["", "1,2,3", "a,b", "1"])
+@pytest.mark.parametrize("bad", ["", "1,2 3,4,5", "1,2,3,4", "a,b", "1"])
 def test_parse_points_rejects(bad):
     with pytest.raises(Exception):
         parse_points(bad)
@@ -101,6 +139,16 @@ def test_cli_seed_is_reproducible(tmp_path):
     for path in (a, b):
         assert main(["-n", "5", "--seed", "42", "-f", "4", "--size", "100", "-s", str(path)]) == 0
     assert a.read_bytes() == b.read_bytes()
+
+
+def test_cli_3d(tmp_path):
+    out = tmp_path / "r3.gif"
+    assert main(["-n", "4", "--dim", "3", "--seed", "1", "-f", "3", "--size", "100",
+                 "-s", str(out)]) == 0
+    assert out.exists()
+    out = tmp_path / "p3.gif"
+    assert main(["-p", "0,0,0 4,0,8 8,8,8", "-f", "3", "--size", "100", "-s", str(out)]) == 0
+    assert out.exists()
 
 
 def test_cli_bad_extension(tmp_path):

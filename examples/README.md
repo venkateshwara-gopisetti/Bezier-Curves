@@ -20,6 +20,7 @@ To regenerate every image in [`docs/assets/gallery/`](../docs/assets/gallery), r
 | [`arc_length.py`](arc_length.py) | equal steps in t compared with equal steps in distance | `arc_length()`, `split()` |
 | [`subdivision.py`](subdivision.py) | splitting a curve in half again and again | `split()` |
 | [`degree_elevation.py`](degree_elevation.py) | the same curve with more and more control points | `elevate()` |
+| [`spiral_3d_animation.py`](spiral_3d_animation.py) | de Casteljau's construction in 3-D, with a floor shadow and a swaying camera | `animate()` with 3-D points |
 | [`helix_3d.py`](helix_3d.py) | a 3-D spring from quarter-turn cubics, measured against the exact helix | 3-D `points_batch()`, `arc_length()` |
 
 <p>
@@ -28,6 +29,7 @@ To regenerate every image in [`docs/assets/gallery/`](../docs/assets/gallery), r
   <img src="../docs/assets/gallery/calligraphy.png" width="260" alt="Calligraphic letter S">
   <img src="../docs/assets/gallery/heart.png" width="260" alt="Heart from two cubic curves">
   <img src="../docs/assets/gallery/curvature_comb.png" width="260" alt="Curvature comb">
+  <img src="../docs/assets/gallery/spiral_3d.gif" width="260" alt="Animated 3-D construction">
   <img src="../docs/assets/gallery/helix_3d.png" width="260" alt="3-D helix spring">
 </p>
 
