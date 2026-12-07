@@ -8,9 +8,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/venkateshwara-gopisetti/Bezier-Curves/blob/master/LICENSE)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/venkateshwara-gopisetti/Bezier-Curves/blob/master/examples/quickstart.ipynb)
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/hero.gif" width="480" alt="Animation of de Casteljau's algorithm tracing a degree-4 Bézier curve">
-</p>
+https://github.com/user-attachments/assets/5ffe418c-d327-4d17-bc9d-aa70a276b565
 
 <p align="center"><b><a href="https://venkateshwara-gopisetti.github.io/Bezier-Curves/">▶ Try it in your browser</a></b>: drag the control points and watch the construction follow. Nothing to install.</p>
 
@@ -111,6 +109,10 @@ python -m beziervis --help                # same thing, without the script on PA
 | `-s, --save FILE` | write `.gif` or `.mp4` instead of opening a window |
 
 ## How de Casteljau's algorithm works
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/venkateshwara-gopisetti/Bezier-Curves/master/docs/assets/hero.gif" width="480" alt="Animation of de Casteljau's algorithm tracing a degree-4 Bézier curve">
+</p>
 
 A Bézier curve is defined by its control points (`A0 … A3` below). To find the point at parameter `t`:
 
