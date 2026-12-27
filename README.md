@@ -103,6 +103,9 @@ python -m beziervis --help                # same thing, without the script on PA
 | `-p, --points "x,y x,y …"` | control points (otherwise random); use `x,y,z` for 3-D |
 | `-n N` / `--dim D` | number of random control points (default 4) and their dimension, 2 or 3 (default 2) |
 | `--seed S` | random seed |
+| `--elev E` / `--azim A` | starting 3-D camera elevation and azimuth in degrees (defaults 22 and -60) |
+| `--spin D` | 3-D camera sway in degrees (default 70, 0 for a still camera) |
+| `--start T` | start playback at this fraction of the loop in `[0, 1)` (default 0) |
 | `-v, --verbose` | draw the intermediate construction lines |
 | `-f, --frames F` / `--fps R` | animation steps (default 100) and playback speed (default 30) |
 | `--size PX` / `--no-labels` | figure size in pixels; hide point labels |

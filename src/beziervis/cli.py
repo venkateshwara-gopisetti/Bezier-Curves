@@ -51,6 +51,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dim", type=int, choices=(2, 3), default=2,
                         help="dimension of the random points: 2 or 3 (default: 2)")
     parser.add_argument("--seed", type=int, help="random seed, for reproducible points")
+    parser.add_argument("--elev", type=float, default=22.0,
+                        help="3-D camera elevation in degrees (default: %(default)g)")
+    parser.add_argument("--azim", type=float, default=-60.0,
+                        help="3-D camera azimuth in degrees (default: %(default)g)")
+    parser.add_argument("--spin", type=float, default=70.0,
+                        help="3-D camera sway in degrees, 0 for still (default: %(default)g)")
+    parser.add_argument("--start", type=float, default=0.0,
+                        help="initial fraction of the loop, in [0, 1) (default: %(default)g)")
     parser.add_argument("-f", "--frames", type=int, default=100,
                         help="number of animation steps (default: 100)")
     parser.add_argument("--fps", type=int, default=30, help="frames per second (default: 30)")
@@ -85,6 +93,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         anim = BezierAnimation(
             ctrl, frames=args.frames, verbose=args.verbose,
             labels=False if args.no_labels else None, fps=args.fps, size=args.size,
+            elev=args.elev, azim=args.azim, spin=args.spin, start=args.start,
         )
         if args.save:
             anim.save(args.save)
