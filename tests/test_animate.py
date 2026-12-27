@@ -151,6 +151,26 @@ def test_cli_3d(tmp_path):
     assert out.exists()
 
 
+def test_cli_camera_and_start(monkeypatch):
+    shown = []
+    monkeypatch.setattr(BezierAnimation, "show", lambda anim: shown.append(anim))
+    args = ["-n", "4", "--dim", "3", "--seed", "1"]
+    assert main(args) == 0
+    default = bv.animate(CUBIC_3D)
+    assert (shown[0].elev, shown[0].azim, shown[0].spin, shown[0].start) == (
+        default.elev, default.azim, default.spin, default.start
+    )
+    assert main(args + ["--elev", "30.5", "--azim", "-45", "--spin", "0", "--start", "0.5"]) == 0
+    anim = shown[1]
+    assert (anim.elev, anim.azim, anim.spin, anim.start) == (30.5, -45, 0, 0.5)
+
+
+@pytest.mark.parametrize("start", ["-0.1", "1"])
+def test_cli_invalid_start(start, capsys):
+    assert main(["--start", start]) == 2
+    assert "start must be in [0, 1)" in capsys.readouterr().err
+
+
 def test_cli_bad_extension(tmp_path):
     assert main(["-n", "3", "-f", "3", "--save", str(tmp_path / "x.txt")]) == 2
 

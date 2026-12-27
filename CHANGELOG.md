@@ -4,6 +4,10 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+
+- The CLI now accepts `--elev`, `--azim` and `--spin` for the 3-D camera and `--start` to choose where playback begins in the loop.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
