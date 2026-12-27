@@ -15,6 +15,7 @@ To regenerate every image in [`docs/assets/gallery/`](../docs/assets/gallery), r
 | [`generative_art.py`](generative_art.py) | 3,000 swirling cubics evaluated in a single call | `points_batch()` |
 | [`calligraphy.py`](calligraphy.py) | an "S" written with a broad-nib pen along smoothly joined cubic segments | `points()` |
 | [`heart.py`](heart.py) | a heart from two mirrored cubics, as in fonts and vector graphics | `points()` |
+| [`colour_gradient.py`](colour_gradient.py) | a cubic Bézier blend through RGB space, compared with a piecewise-linear blend | `points()` |
 | [`easing.py`](easing.py) | CSS `cubic-bezier()` timing functions, and how to evaluate them | `points()` |
 | [`curvature_comb.py`](curvature_comb.py) | a CAD-style curvature comb | `derivative()` |
 | [`arc_length.py`](arc_length.py) | equal steps in t compared with equal steps in distance | `arc_length()`, `split()` |
