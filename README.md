@@ -10,7 +10,7 @@
 
 https://github.com/user-attachments/assets/5ffe418c-d327-4d17-bc9d-aa70a276b565
 
-<p align="center"><b><a href="https://venkateshwara-gopisetti.github.io/Bezier-Curves/">▶ Try it in your browser</a></b>: drag the control points and watch the construction follow. Nothing to install.</p>
+<p align="center"><b><a href="https://venkateshwara-gopisetti.github.io/Bezier-Curves/">▶ Try it in your browser</a></b>: drag the control points, watch the construction follow, and download the curve as SVG. Nothing to install.</p>
 
 - **For learning:** animate de Casteljau's algorithm level by level, in 2-D or 3-D, then save it as a GIF or MP4 or play it inline in Jupyter.
 - **For computing:** evaluate curves of any degree, in any dimension, singly or in batches of thousands. Under the hood this is a Bernstein-matrix NumPy core, with optional Numba kernels for a further 3–40× speed-up.

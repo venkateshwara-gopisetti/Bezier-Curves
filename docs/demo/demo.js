@@ -508,6 +508,34 @@
   $("speed").addEventListener("change", (e) => { state.speed = Number(e.target.value); });
   $("add").addEventListener("click", addPointButton);
   $("remove").addEventListener("click", removePointButton);
+  $("download-svg").addEventListener("click", () => {
+    const width = view.W || VIEW.w;
+    const height = view.H || VIEW.h;
+    const curve = sampleCurve(state.pts, 0, 1, 240).map(toScreen);
+    const controlPolygon = state.pts.map(toScreen);
+    const head = toScreen(pointAt(state.pts, state.t));
+    const blob = new Blob(
+      [
+        window.beziervisBuildSvg({
+          width,
+          height,
+          curve,
+          controlPolygon,
+          head,
+          colors,
+        }),
+      ],
+      { type: "image/svg+xml" },
+    );
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "beziervis-curve.svg";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  });
   for (const [id, key] of [["show-construction", "construction"], ["show-polygon", "polygon"], ["show-ghost", "ghost"]]) {
     $(id).addEventListener("change", (e) => { state.show[key] = e.target.checked; draw(); });
   }

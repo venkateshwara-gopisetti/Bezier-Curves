@@ -4,6 +4,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- Browser playground: download the current curve as a standalone SVG, including the control polygon and current `B(t)` point.
+
 ## [1.1.0] - 2026-12-01
 
 ### Added
